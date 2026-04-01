@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Geo Sounds</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1 class="app-title">Geo Sounds</h1>
+
+        <div class="tab-bar" role="tablist" aria-label="Sound behavior mode">
+          <button
+            class="tab-btn active"
+            data-tab="click"
+            role="tab"
+            aria-selected="true"
+          >
+            Click
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="hover"
+            role="tab"
+            aria-selected="false"
+          >
+            Hover
+          </button>
+          <button
+            class="tab-btn"
+            data-tab="ambient"
+            role="tab"
+            aria-selected="false"
+          >
+            Ambient
+          </button>
+        </div>
+
+        <div class="click-subtabs" id="clickSubtabs" aria-label="Click sound type">
+          <button class="click-subtab-btn active" data-click-subtab="uiButton" type="button">
+            Button
+          </button>
+          <button class="click-subtab-btn" data-click-subtab="flip" type="button">
+            Flip
+          </button>
+          <button class="click-subtab-btn" data-click-subtab="tabOn" type="button">
+            Tab On
+          </button>
+          <button class="click-subtab-btn" data-click-subtab="tabOff" type="button">
+            Tab Off
+          </button>
+        </div>
+
+        <div class="volume-row" aria-label="Tab volume control">
+          <div class="volume-header">
+            <div class="volume-title">
+              Volume (<span id="volumeTabLabel">Hover</span>)
+            </div>
+            <div class="volume-value" id="volumeValueLabel">80%</div>
+          </div>
+          <input
+            id="volumeSlider"
+            class="volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="80"
+            aria-label="Volume"
+          />
+        </div>
+
+        <div class="control-group">
+          <input
+            type="file"
+            id="uploadInput"
+            accept="audio/*"
+            multiple
+            hidden
+          />
+          <button id="uploadBtn" class="outline-btn">
+            <span class="btn-icon">⭳</span>
+            <span>Upload Audio</span>
+          </button>
+        </div>
+
+        <div class="clips-header">
+          <h2>Sound Effects</h2>
+        </div>
+
+        <div class="ambient-controls">
+          <button
+            id="ambientTabBtn"
+            class="outline-btn ambient-outline-btn"
+            type="button"
+          >
+            Play Ambient
+          </button>
+        </div>
+
+        <div id="clipsEmptyState" class="empty-state">
+          No sounds yet. Record or upload to get started.
+        </div>
+
+        <ul id="clipsList" class="clips-list" aria-label="Available sound effects"></ul>
+      </aside>
+
+      <main class="main-area">
+        <div class="center-wrapper">
+          <div class="center-stack" aria-label="Center controls">
+            <div class="center-stack-inner">
+              <button id="uiButton" class="ui-button" type="button" disabled>
+                UI Button
+              </button>
+
+              <div class="button-cluster" id="buttonCluster" aria-label="Tab Buttons">
+                <button class="play-btn tab-button" type="button" disabled>button</button>
+                <button class="play-btn tab-button" type="button" disabled>button</button>
+                <button class="play-btn tab-button" type="button" disabled>button</button>
+                <button class="play-btn tab-button" type="button" disabled>button</button>
+                <button class="play-btn tab-button" type="button" disabled>button</button>
+              </div>
+
+              <button
+                type="button"
+                class="flip-card"
+                id="flipCard"
+                aria-pressed="false"
+                aria-label="Flip card. Click to flip."
+              >
+                <div class="flip-card-inner" id="flipCardInner">
+                  <div class="flip-card-front">
+                    <span>Click to Flip.</span>
+                  </div>
+                  <div class="flip-card-back">
+                    <span>Click to Flip.</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
